@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Check PICARD2 availability and prepare WVU gateway and PICARD machine access.">
+  <meta name="description" content="Access the shared PICARD2 application through WVU, or set up a separate local development instance.">
   <title>Getting Started · PICARD Onboarding</title>
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
@@ -29,6 +29,10 @@
         <li><a href="#connect">Connect to PICARD</a></li>
         <li><a href="#shortcut">Configure SSH and tunneling</a></li>
         <li><a href="#complete">Confirm your setup</a></li>
+        <li><a href="#ports">Which ports are needed?</a></li>
+        <li><a href="#local-dev">Local development</a></li>
+        <li><a href="#maintainers">Server maintainers</a></li>
+        <li><a href="#resources">Source references</a></li>
       </ul>
     </aside>
 
@@ -36,13 +40,15 @@
       <section id="before">
         <div class="eyebrow">New member setup · project access</div>
         <h1>Getting started with PICARD</h1>
-        <div class="callout warn"><strong>PICARD2 is not currently available on the project machine</strong>Beginning-of-semester setup and bug fixes are required before the application will be running and accessible. The design team will need to hang tight while that work is completed; we will let you know when PICARD2 is ready to use. In the meantime, browse the <a href="research.html">research documentation and background history</a>, review <a href="current-system.html">PICARD2’s current design</a>, and learn about the planned <a href="getting-started.html">experiment model</a>.</div>
-        <p class="lead">The PICARD project uses a remote WVU machine. Reaching it requires two SSH connections: first to WVU’s gateway, then from that gateway to the PICARD host.</p>
+        <div class="callout"><strong>PICARD2 is running on the project server</strong>The application is available to authorized team members. Design-team members use the shared <code>cadet</code> SSH account to tunnel to the application and run experiments through the browser.</div>
+        <div class="callout"><strong>Using args-conf</strong>The most recent working changes are on the <code>args-conf</code> branch of the picard_new_generation repo. The development team is actively working to update <code>master</code> with these changes.</div>
+        <p class="lead">Start with the shared server: connect through WVU’s gateway, open the application tunnel, and visit <a href="http://localhost:3000">http://localhost:3000</a>. You do not need to install or start the application on your computer for this path.</p>
         <div class="pipeline" aria-label="Connection path from your computer to the PICARD machine">
-          <span>Your macOS or WSL terminal</span><b aria-hidden="true">→</b><span>WVU SSH gateway</span><b aria-hidden="true">→</b><span>PICARD machine</span>
+          <span>Your macOS, Linux, or WSL terminal</span><b aria-hidden="true">→</b><span>WVU SSH gateway</span><b aria-hidden="true">→</b><span>PICARD server · cadet</span>
         </div>
-        <div class="callout warn"><strong>Two approvals are required</strong>Gateway access and a PICARD machine account are separate. WVU must grant gateway access, and Dr. Devine or another PICARD team member must create your account on the PICARD machine.</div>
-        <p>These instructions use a terminal in macOS or Windows Subsystem for Linux (WSL). Replace every placeholder in angle brackets with your own account information before running a command.</p>
+        <p>Your <strong>individual WVU gateway access</strong> uses your school username. The design team’s <strong>shared PICARD account</strong> is <code>cadet</code>; ask Dr. Devine or a team member for the approved access method. You do not need an individual PICARD server account.</p>
+        <p>Use a terminal on macOS, native Linux, or Windows Subsystem for Linux (WSL) with an SSH client. Replace <code>&lt;your-school-username&gt;</code> with your school username; keep <code>cadet</code> as shown. Browser sign-in uses your own GitHub account with membership in <a href="https://github.com/ThePICARDProject">ThePICARDProject</a>.</p>
+        <p>Developers who need their own instance can use the separate <a href="#local-dev">local development section</a>. Deployment commands are in <a href="#maintainers">server maintainers</a>.</p>
       </section>
 
       <section id="gateway">
@@ -51,7 +57,7 @@
           <li>Open the <a href="https://wvu.atlassian.net/servicedesk/customer/portal/5/create/638?src=182487431" target="_blank" rel="noopener">WVU SSH Gateway access form ↗</a>.</li>
           <li>Use <code>157.182.194.132</code> as the destination IP address when completing the request.</li>
           <li>Wait until WVU confirms that your access has been granted.</li>
-          <li>From your macOS or WSL terminal, verify the gateway connection with your school username:</li>
+          <li><strong>On your own computer</strong>, verify the gateway connection with your school username:</li>
         </ol>
         <pre><code>ssh &lt;your-school-username&gt;@ssh.wvu.edu</code></pre>
         <p>A successful login leaves you at a shell prompt on the WVU gateway. Keep this SSH session open for the next step.</p>
@@ -60,24 +66,25 @@
       <section id="connect">
         <h2>2. Connect from the gateway to PICARD</h2>
         <ol class="steps">
-          <li>Ask Dr. Devine or another PICARD team member to create your account on the PICARD machine if you do not already have one.</li>
-          <li>From the gateway session you opened above, connect to the PICARD host:</li>
+          <li>Confirm you have the team’s approved access method for <code>cadet</code>.</li>
+          <li><strong>On the WVU gateway</strong>, in the session you opened above, connect to the PICARD host:</li>
         </ol>
         <pre><code>ssh cadet@picard.csee.wvu.edu</code></pre>
-        <div class="callout"><strong>Success check</strong>If the command logs you in and shows a shell prompt on the PICARD machine, your required access is set up. You can stop here if you are only verifying access; continue below to configure convenient shell access and the application tunnel.</div>
+        <div class="callout"><strong>Success check</strong>A shell prompt on PICARD confirms server access. Continue below on your own computer to open the browser tunnel.</div>
       </section>
 
       <section id="shortcut">
         <h2>3. On your own computer, configure SSH shortcuts and app tunneling</h2>
-        <div class="callout warn"><strong>Stop: leave the PICARD machine before continuing</strong>Do not run any command in this section on the PICARD machine or the WVU gateway. Every step below must be completed in a macOS or WSL terminal on your own computer. Open a new local terminal, or type <code>exit</code> until you have returned to your own computer.</div>
+        <div class="callout warn"><strong>Run this section on your own computer</strong>Open a new macOS, Linux, or WSL terminal, or type <code>exit</code> twice to leave PICARD and the gateway. The SSH configuration and tunnel belong on your computer.</div>
         <p>From your own computer, an SSH configuration can use the WVU gateway as a jump host automatically. The configuration below provides <code>picard</code> for a normal shell session and <code>picard-tunnel</code> for access to the web application.</p>
         <ol class="steps">
-          <li><strong>On your own computer—not PICARD or the gateway—</strong>go to <code>~/.ssh/</code>. Create or open the file <code>config</code> with Nano:</li>
+          <li><strong>Locally</strong>, create the SSH directory, then open <code>config</code> with Nano or your preferred text editor:</li>
         </ol>
-        <pre><code>cd ~/.ssh
+        <pre><code>mkdir -p ~/.ssh
+cd ~/.ssh
 nano config</code></pre>
         <ol class="steps" start="2">
-          <li>Still in Nano on your own computer, add the following configuration. Replace each username placeholder; if your PICARD username differs from your school username, use the correct value in each host block.</li>
+          <li>Add these host blocks to your local configuration. Replace the gateway username placeholder and keep <code>User cadet</code> in both PICARD blocks.</li>
         </ol>
         <pre><code>Host gateway
     HostName ssh.wvu.edu
@@ -104,32 +111,116 @@ Host picard-tunnel
     LocalForward 5000 127.0.0.1:5000</code></pre>
         <p>In Nano, press <code>Ctrl+O</code>, then <code>Enter</code> to save; press <code>Ctrl+X</code> to exit.</p>
         <ol class="steps" start="3">
-          <li>Back in the terminal on your own computer, check the contents of <code>~/.ssh/</code>. If <code>id_rsa</code> does not exist, generate the key pair on your own computer:</li>
+          <li><strong>Optional key login, locally:</strong> if you already have a key, set each <code>IdentityFile</code> to its path. Otherwise, generate the key pair below, accepting the default path. Keep your private key on your computer.</li>
         </ol>
         <pre><code>ssh-keygen -t rsa</code></pre>
         <ol class="steps" start="4">
-          <li>From your own computer, copy your public key to PICARD. Enter your password or passwords when prompted; the same password may be requested several times.</li>
+          <li>If <code>ssh-copy-id</code> is installed, run it <strong>locally</strong> to register your public key with <code>cadet</code>. Enter the gateway and shared-account passwords when prompted. If the tool is unavailable (common on macOS), ask the team to register your public key, or continue with password login.</li>
         </ol>
         <pre><code>ssh-copy-id picard</code></pre>
         <ol class="steps" start="5">
-          <li>From your own computer, use the new host shortcut to connect:</li>
+          <li><strong>Locally</strong>, use the new host shortcut to check shell access:</li>
         </ol>
         <pre><code>ssh picard</code></pre>
-        <p>You may still enter your gateway password once. SSH then jumps through the gateway and logs in to PICARD using your identity.</p>
+        <p>SSH jumps through the gateway and logs in to PICARD as <code>cadet</code>. Gateway authentication may still be required.</p>
         <ol class="steps" start="6">
-          <li>When PICARD2 is available, open a dedicated terminal on your own computer, start the application tunnel there, and leave it running while you use the application:</li>
+          <li>Open a dedicated terminal <strong>on your own computer</strong>, start the application tunnel, and leave it running while you use the application:</li>
         </ol>
         <pre><code>ssh picard-tunnel</code></pre>
         <p>This forwarding-only connection does not display a remote shell prompt. With the tunnel open, visit <a href="http://localhost:3000">http://localhost:3000</a>; press <code>Ctrl+C</code> in the terminal when you are ready to close the tunnel.</p>
-        <div class="callout"><strong>Why forward port 5000 too?</strong>PICARD2 currently serves the frontend on port 3000 and its backend API on port 5000. The browser needs both forwarded ports for the current application to work. We are working to simplify this so a future version will require only one application port.</div>
+        <p>Keep both forwards in this configuration until the deployed frontend’s API setting is confirmed. See <a href="#ports">which ports are needed</a>.</p>
       </section>
 
       <section id="complete">
         <h2>Confirm your setup</h2>
         <div class="cards">
-          <div class="card"><h3>Required access</h3><p><code>ssh &lt;username&gt;@ssh.wvu.edu</code> reaches the WVU gateway, and a second SSH command from there reaches <code>picard.csee.wvu.edu</code>.</p></div>
+          <div class="card"><h3>Required access</h3><p>Your school username reaches the WVU gateway; <code>ssh cadet@picard.csee.wvu.edu</code> from the gateway reaches the shared PICARD account.</p></div>
           <div class="card"><h3>SSH shortcuts</h3><p><code>ssh picard</code> opens a shell through the gateway. <code>ssh picard-tunnel</code> forwards the application to your computer.</p></div>
+          <div class="card"><h3>Browser access</h3><p>With the tunnel running, open <a href="http://localhost:3000">http://localhost:3000</a> and sign in with your own authorized GitHub account. Use the browser to submit and inspect experiments.</p></div>
         </div>
+        <p>If SSH reports that a local port is already in use, close the other tunnel or local application using that port and try again. If the page loads but sign-in or API requests fail, check that both forwards are active and contact the team with the error.</p>
+      </section>
+
+      <section id="ports">
+        <h2>Which ports are needed?</h2>
+        <p>The current <code>args-conf</code> code supports both configurations:</p>
+        <ul>
+          <li><strong>API through the frontend:</strong> when <code>VITE_API_BASE_URL</code> is unset or empty at frontend build time, <code>frontend/src/lib/api.js</code> uses relative API URLs. <code>frontend/nginx.conf</code> proxies <code>/auth/</code>, <code>/datasets/</code>, <code>/scripts/</code>, <code>/experiments/</code>, and <code>/media/</code> to <code>backend:5000</code>. Compose exposes that frontend on port 3000, so browser access can use only the 3000 forward.</li>
+          <li><strong>Direct API access:</strong> <code>frontend/.env.example</code> sets <code>VITE_API_BASE_URL=http://localhost:5000</code>. If copied into a frontend environment file and used for the build, the browser contacts port 5000 directly. Remote access then needs both the 3000 and 5000 forwards.</li>
+        </ul>
+        <p>The frontend Dockerfile builds static files with Vite and serves them with Nginx. Changing the API URL requires rebuilding the frontend image; changing a running container’s environment does not rewrite the built browser code.</p>
+        <div class="callout"><strong>Deployment setting remains unverified</strong>The source confirms single-port support, but does not establish how the running server’s frontend was built. Keep both forwards for shared-server onboarding. Omit the 5000 forward only after a maintainer confirms the deployed build uses relative API URLs and sign-in and experiment requests work through port 3000.</div>
+      </section>
+
+      <section id="local-dev">
+        <h2>Local development · your own instance</h2>
+        <p>This runs a separate stack on your computer with its own database. It does not connect to the shared server. Run every command in this section <strong>locally</strong>.</p>
+        <h3>Prerequisites and checkout</h3>
+        <p>Install Git, Docker, and Docker Compose v2 or later, and start Docker. Docker Desktop includes Compose; on Linux, install the Compose plugin. You also need access to the application repository and enough Docker memory for the services. Ports 3000 and 5000 must be free, so close any shared-server tunnel first.</p>
+        <pre><code>git clone https://github.com/ThePICARDProject/picard_new_generation.git
+cd picard_new_generation
+git switch args-conf
+cd PICARD2</code></pre>
+        <p>Use <code>args-conf</code>, the current demo-verified branch; <code>master</code> is behind.</p>
+
+        <h3>Application configuration</h3>
+        <pre><code>cp backend/.env.example backend/.env
+nano backend/.env</code></pre>
+        <p>Choose a long random value for <code>DJANGO_SECRET_KEY</code> and a new local database password. Set <code>DB_PASSWORD</code> and <code>MYSQL_ROOT_PASSWORD</code> to the same local password, and keep <code>DB_NAME</code> and <code>MYSQL_DATABASE</code> equal. For this Compose stack, retain <code>DB_USER=root</code>, <code>DB_HOST=db</code>, and <code>DB_PORT=3306</code>. Keep <code>FRONTEND_LOCAL_URL=http://localhost:3000</code>.</p>
+        <p>For browser sign-in, configure a <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app">local GitHub OAuth app</a> and fill in <code>GITHUB_OAUTH_LOCAL_CLIENT_ID</code> and <code>GITHUB_OAUTH_LOCAL_CLIENT_SECRET</code>. With the frontend proxy, use <code>http://localhost:3000/auth/github/callback/</code> as its callback URL. If you choose direct API access, use port 5000 in the callback instead. Sign in with a GitHub account in <code>ThePICARDProject</code>. Keep local secrets out of Git.</p>
+        <p>For the proxy configuration, leave <code>VITE_API_BASE_URL</code> unset or empty in frontend environment files. You do not need to copy <code>frontend/.env.example</code>; copying its current value selects direct API access, as explained <a href="#ports">above</a>.</p>
+
+        <h3>Resource configuration</h3>
+        <pre><code>cp .env.dev.example .env.dev
+nano .env.dev</code></pre>
+        <p><code>PICARD2/.env.dev</code> supplies values for Compose’s <code>${VARIABLE:-default}</code> substitutions: Spark worker capacity, per-application resources, and Celery limits. The committed development example starts with a two-core, 2 GiB Spark worker and a two-CPU, 3 GiB Celery container. Adjust these budgets to fit your computer and Docker’s allocation.</p>
+        <p>This resource file is separate from <code>backend/.env</code>, which Compose passes to the database, Django, and Celery as application configuration. Include <code>--env-file .env.dev</code> in the commands below so Compose selects your resource file. Alternatively, copying <code>.env.dev.example</code> to <code>PICARD2/.env</code> lets Compose load it automatically when run from this directory, without <code>--env-file</code>.</p>
+
+        <h3>Start and stop</h3>
+        <p>From your local <code>PICARD2</code> directory, an <strong>optional configuration check</strong> validates the Compose file without starting services:</p>
+        <pre><code>docker compose --env-file .env.dev config --quiet</code></pre>
+        <p>Start the full stack:</p>
+        <pre><code>docker compose --env-file .env.dev up --build</code></pre>
+        <p>The first build can take several minutes. Django applies database migrations during startup. Once services are ready, open <a href="http://localhost:3000">http://localhost:3000</a>. The API is also exposed at <code>http://localhost:5000</code>.</p>
+        <p>To shut down, press <code>Ctrl+C</code>, then run:</p>
+        <pre><code>docker compose --env-file .env.dev down</code></pre>
+        <p>This shutdown preserves the database volume. After frontend code or API URL changes, rebuild it with <code>docker compose --env-file .env.dev up --build frontend</code>.</p>
+      </section>
+
+      <section id="maintainers">
+        <h2>Server maintainers · production resource budgets</h2>
+        <p>Run these commands <strong>on the PICARD server</strong>, in the existing deployment’s <code>PICARD2</code> directory, using maintainer access. Coordinate recreation with the team when no experiment is running.</p>
+        <p>When first creating the production resource file, copy the committed example and adjust it for the host. Keep an existing deployment’s configuration and <code>backend/.env</code>:</p>
+        <pre><code>cp .env.prod.example .env.prod
+nano .env.prod</code></pre>
+        <p>The current <code>args-conf</code> production example specifies:</p>
+        <table>
+          <thead><tr><th>Budget</th><th>Example settings</th></tr></thead>
+          <tbody>
+            <tr><td>Spark worker capacity</td><td><code>SPARK_WORKER_CORES=16</code><br><code>SPARK_WORKER_MEMORY=64G</code> · 64 GiB</td></tr>
+            <tr><td>Each executor</td><td><code>SPARK_EXECUTOR_CORES=4</code><br><code>SPARK_EXECUTOR_MEMORY=16g</code> · 16 GiB</td></tr>
+            <tr><td>Application core cap</td><td><code>SPARK_MAX_CORES=16</code></td></tr>
+            <tr><td>Driver heap</td><td><code>SPARK_DRIVER_MEMORY=4g</code> · 4 GiB</td></tr>
+            <tr><td>Celery container limits</td><td><code>CELERY_CPU_LIMIT=4</code><br><code>CELERY_MEMORY_LIMIT=8G</code> · 8 GiB<br><code>CELERY_CONCURRENCY=1</code></td></tr>
+          </tbody>
+        </table>
+        <p>Celery’s container also hosts the Spark driver in client mode. Its 8 GiB limit covers the driver, Celery, and other process overhead; the 4 GiB driver heap is part of that budget. These are configurable starting budgets, not guaranteed consumption or measured performance improvements. The running server’s selected budgets have not been verified.</p>
+        <p>Select <code>.env.prod</code> explicitly; Compose does not choose it from its name. For a stopped deployment, start the <strong>full stack</strong>:</p>
+        <pre><code>docker compose --env-file .env.prod up -d --build</code></pre>
+        <p>Resource changes require container recreation. A <a href="https://docs.docker.com/reference/cli/docker/compose/restart/">restart alone does not apply changed environment variables</a>. When dependencies are already running, recreate just the resource-bearing services:</p>
+        <pre><code>docker compose --env-file .env.prod up -d --no-deps --force-recreate spark-worker celery_worker</code></pre>
+        <p>If dependencies are stopped, use the full-stack startup command above. Use the same deployment directory and Compose project name as the existing stack.</p>
+      </section>
+
+      <section id="resources">
+        <h2>Source references</h2>
+        <p>Setup details were checked against <a href="https://github.com/ThePICARDProject/picard_new_generation/tree/58ab8961d2ee3f411e903d659153cd1b1eb21dfe/PICARD2">the <code>args-conf</code> snapshot at <code>58ab896</code></a>. The <a href="https://github.com/ThePICARDProject/picard_new_generation/tree/args-conf">branch</a> remains the source for subsequent updates.</p>
+        <ul>
+          <li><a href="https://github.com/ThePICARDProject/picard_new_generation/blob/58ab8961d2ee3f411e903d659153cd1b1eb21dfe/PICARD2/docker-compose.yml">Compose services and resource substitutions</a></li>
+          <li><a href="https://github.com/ThePICARDProject/picard_new_generation/blob/58ab8961d2ee3f411e903d659153cd1b1eb21dfe/PICARD2/.env.dev.example">Development resource example</a> and <a href="https://github.com/ThePICARDProject/picard_new_generation/blob/58ab8961d2ee3f411e903d659153cd1b1eb21dfe/PICARD2/.env.prod.example">production resource example</a></li>
+          <li><a href="https://github.com/ThePICARDProject/picard_new_generation/blob/58ab8961d2ee3f411e903d659153cd1b1eb21dfe/PICARD2/backend/.env.example">Backend application example</a></li>
+          <li><a href="https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/">How Compose selects substitution variables</a> and <a href="https://vite.dev/guide/env-and-mode">how Vite loads frontend build variables</a></li>
+        </ul>
       </section>
     </main>
   </div>

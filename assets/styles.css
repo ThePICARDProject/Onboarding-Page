@@ -26,9 +26,10 @@ body {
 a { color: var(--gold); text-decoration: none; }
 a:hover { text-decoration: underline; }
 code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-code { padding: .08rem .35rem; background: var(--code); border: 1px solid var(--border); border-radius: 4px; }
+code { padding: .08rem .35rem; background: var(--code); border: 1px solid var(--border); border-radius: 4px; overflow-wrap: anywhere; }
 pre { overflow-x: auto; padding: 1rem; background: var(--code); border: 1px solid var(--border); border-radius: 8px; }
-pre code { padding: 0; border: 0; }
+pre code { padding: 0; border: 0; overflow-wrap: normal; }
+table code { white-space: nowrap; }
 
 .topnav {
   position: sticky;
@@ -101,6 +102,11 @@ tbody tr:hover { background: var(--panel); }
 .phase p { margin: .35rem 0; }
 .phase .exit { color: var(--muted); font-size: .9rem; }
 .footer { padding: 1.3rem 2rem; color: #9bacbd; text-align: center; background: var(--blue); border-top: 2px solid var(--gold); font-size: .82rem; }
+
+@media (min-width: 851px) and (max-width: 1150px) {
+  .subnav { top: 120px; }
+  main section { scroll-margin-top: 120px; }
+}
 
 @media (max-width: 850px) {
   .topnav { position: static; align-items: flex-start; flex-direction: column; gap: .5rem; padding: 1rem; }

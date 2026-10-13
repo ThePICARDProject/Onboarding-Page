@@ -28,7 +28,7 @@
         <li><a href="#architecture">Architecture</a></li>
         <li><a href="#model">Current model</a></li>
         <li><a href="#comparison">Vision comparison</a></li>
-        <li><a href="#blockers">Known blockers</a></li>
+        <li><a href="#blockers">Current limits</a></li>
         <li><a href="#durable">Durable concepts</a></li>
         <li><a href="#confidence">Confidence</a></li>
       </ul>
@@ -38,10 +38,11 @@
         <div class="eyebrow">PICARD2 · active implementation</div>
         <h1>Where PICARD is today</h1>
         <p class="lead">PICARD2 is the current attempt to turn PICARD into a simpler web application around a persistent Spark cluster. It establishes useful technical pieces and currently behaves as a prototype job console. The complete scientific experimentation workflow is still under development.</p>
+        <div class="callout"><strong>Available on the shared server</strong>PICARD2 is running and available to authorized team members. Follow <a href="setup.html">Getting Started</a> for design-team access through the shared <code>cadet</code> account, or for a separate local development instance. This assessment follows the demo-verified <code>args-conf</code> branch; <code>master</code> is behind.</div>
         <div class="cards">
           <div class="card"><h3>Sign in</h3><p>Users authenticate with GitHub and must belong to the project organization.</p></div>
           <div class="card"><h3>Manage inputs</h3><p>Users can upload, list, share, and delete CSV datasets and Python or JAR algorithm files.</p></div>
-          <div class="card"><h3>Create a run</h3><p>The submission page pairs one algorithm with one dataset and accepts an optional free-form argument string.</p></div>
+          <div class="card"><h3>Create a run</h3><p>The submission page pairs an algorithm with a dataset. Algorithms with a manifest provide typed argument fields, defaults, choices, and validation; older uploads retain a free-form argument field.</p></div>
           <div class="card"><h3>Watch a run</h3><p>The runs console lists experiments, polls status, presents an output area, and offers a result download when the API reports one.</p></div>
         </div>
       </section>
@@ -75,9 +76,9 @@
           <thead><tr><th>Concept</th><th>Current representation</th><th>Important limitation</th></tr></thead>
           <tbody>
             <tr><td>Dataset</td><td>A named, owned CSV file with public/private visibility.</td><td>Schema, scientific role, version, and algorithm compatibility are absent.</td></tr>
-            <tr><td>Algorithm</td><td>A named, owned Python or JAR file with an optional JAR main class.</td><td>A versioned execution contract and typed parameter definitions are absent.</td></tr>
-            <tr><td>Experiment</td><td>An ID, owner, algorithm, dataset, status, free-form arguments, output/result files, and creation time.</td><td>The record captures only part of a reproducible scientific configuration and provides no structured metrics.</td></tr>
-            <tr><td>Result</td><td>An intended text artifact plus an output file.</td><td>Logs, result paths, and API behavior disagree, and scientific outcomes remain uninterpreted.</td></tr>
+            <tr><td>Algorithm</td><td>A named, owned Python or JAR file, an optional JAR main class, and an optional JSON manifest defining typed parameters and a launch protocol.</td><td>Immutable algorithm versions and broader scientific execution contracts remain future work.</td></tr>
+            <tr><td>Experiment</td><td>An ID, owner, algorithm, dataset, status, validated arguments, output/result files, and creation time.</td><td>The record captures only part of a reproducible scientific configuration and provides no structured metrics.</td></tr>
+            <tr><td>Result</td><td>Readable run logs and a downloadable text report assembled from Spark result parts.</td><td>Scientific metrics are not yet presented as structured, comparable outcomes.</td></tr>
             <tr><td>Parameter study</td><td>Absent.</td><td>Sweep records, trial relationships, comparison, and ranking are absent.</td></tr>
           </tbody>
         </table>
@@ -88,10 +89,10 @@
         <table>
           <thead><tr><th>Research need</th><th>PICARD2 now</th><th>Gap to close</th></tr></thead>
           <tbody>
-            <tr><td>Accessible distributed execution</td><td><span class="status partial">Foundation</span> The web, queue, worker, and Spark services exist.</td><td>Prove one representative research algorithm repeatedly from a documented environment.</td></tr>
-            <tr><td>Explicit algorithm contract</td><td><span class="status bad">Missing</span> Uploads are generic files and configuration is a raw string.</td><td>Describe inputs, typed parameters, outputs, metrics, and algorithm identity in stable contracts.</td></tr>
+            <tr><td>Accessible distributed execution</td><td><span class="status good">Demo verified</span> The current branch supports the browser-to-Spark experiment path.</td><td>Broaden repeatable validation across algorithms, datasets, and environments.</td></tr>
+            <tr><td>Explicit algorithm contract</td><td><span class="status partial">Partial</span> Manifests define typed parameters and a classification launch protocol.</td><td>Extend contracts to version identity, dataset compatibility, scientific outputs, and metrics.</td></tr>
             <tr><td>Reproducible experiment</td><td><span class="status bad">Incomplete</span> A run stores references and a status.</td><td>Snapshot the resolved dataset, algorithm version, parameters, lifecycle, and relevant execution context.</td></tr>
-            <tr><td>Scientific evidence</td><td><span class="status bad">Broken</span> Output and result files are inconsistent.</td><td>Persist and present understandable metrics, summaries, logs, errors, and artifacts.</td></tr>
+            <tr><td>Scientific evidence</td><td><span class="status partial">Text reports</span> Logs and imported result artifacts are available.</td><td>Present understandable scientific metrics, summaries, and comparisons alongside artifacts.</td></tr>
             <tr><td>Controlled parameter studies</td><td><span class="status bad">Missing</span> Runs are submitted one at a time.</td><td>Define ranges, generate trials, monitor them together, and compare outcomes.</td></tr>
             <tr><td>Research growth</td><td><span class="status partial">Possible</span> The stack can host uploaded algorithms.</td><td>Create a dependable experiment boundary before adding more pipeline stages, domains, or streaming.</td></tr>
           </tbody>
@@ -99,17 +100,15 @@
       </section>
 
       <section id="blockers">
-        <h2>Why the central path still fails</h2>
-        <p>A code-level review found several disagreements across the API, worker, storage, and frontend:</p>
+        <h2>Current fixes and remaining limits</h2>
+        <p>The current <code>args-conf</code> implementation resolves issues from the earlier review:</p>
         <ul>
-          <li>Experiment UUIDs are routed as integers.</li>
-          <li>Saved argument values never reach <code>spark-submit</code>.</li>
-          <li>JAR class options are placed in the wrong command position.</li>
-          <li>The worker and API expect different result filenames and locations.</li>
-          <li>The experiment-detail response exposes a file field where the interface expects readable log text.</li>
-          <li>Rerun cleanup, artifact ownership, error detail, and server-side validation are incomplete.</li>
+          <li>Experiment routes use UUIDs, and validated arguments reach <code>spark-submit</code>.</li>
+          <li>JAR class options precede the JAR, and resource settings reach the Spark command.</li>
+          <li>The worker imports Spark result parts into backend storage; the API returns readable logs and an owner-scoped result download.</li>
+          <li>Reruns replace stale artifacts after worker acceptance, and manifest parameters are validated before execution.</li>
         </ul>
-        <p>These implementation problems prevent the current product behavior from serving as a dependable experiment model.</p>
+        <p>These fixes support the demonstrated run path. Immutable run snapshots, structured scientific metrics, dataset compatibility checks, and parameter-study workflows remain incomplete. A successful demo does not establish reliability for every uploaded algorithm or deployment.</p>
       </section>
 
       <section id="durable">
@@ -117,7 +116,7 @@
         <div class="cards">
           <div class="card"><h3>Keep the experiment mental model</h3><p>Users work with datasets, algorithms, configurations, asynchronous runs, and results. Those concepts remain useful when made scientifically precise.</p></div>
           <div class="card"><h3>Keep long-running work observable</h3><p>A researcher needs history, status, logs, errors, and the ability to leave and return without losing the experiment.</p></div>
-          <div class="card"><h3>Structured configuration</h3><p>The target experiment model replaces the command-line argument box with typed definitions, defaults, units, constraints, and resolved values.</p></div>
+          <div class="card"><h3>Structured configuration</h3><p>Manifest-based typed definitions, defaults, and constraints are available now. The target model extends them with scientific context and immutable resolved configurations.</p></div>
           <div class="card"><h3>Elevate the result</h3><p>Scientific metrics and comparison belong in the primary experience; raw logs and downloadable artifacts are supporting evidence.</p></div>
         </div>
         <div class="callout warn"><strong>Current interface status</strong>The LCARS interface demonstrates available operations. Its navigation, information hierarchy, terminology, and interaction model remain open as PICARD2 reconnects with the research workflow.</div>
@@ -125,7 +124,7 @@
 
       <section id="confidence">
         <h2>What has been validated</h2>
-        <div class="callout warn"><strong>Assessment coverage</strong>The 2026-08-17 review covered the active experiment, frontend, and Compose paths at the code level. Runtime validation remains pending for a clean full-stack start, GitHub authentication, and the complete Spark experiment workflow.</div>
+        <div class="callout"><strong>Assessment coverage</strong>The project identifies <code>args-conf</code> as the current demo-verified implementation. This portal update checked its source at <a href="https://github.com/ThePICARDProject/picard_new_generation/tree/58ab8961d2ee3f411e903d659153cd1b1eb21dfe/PICARD2"><code>58ab896</code></a>. It did not rerun the application demo or inspect the live server’s frontend build and resource configuration. The <a href="setup.html#ports">tunnel guidance</a> retains both forwards while that deployment setting is unverified.</div>
       </section>
     </main>
   </div>

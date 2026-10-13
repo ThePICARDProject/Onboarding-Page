@@ -1,47 +1,30 @@
 # New Member Onboarding
 
-## General Setup
-If you're new to the PICARD team, you'll need to go through some onboarding steps to be able to contribute.
-1. If you haven't already, request SSH Gateway access via [this form](https://wvu.atlassian.net/servicedesk/customer/portal/5/create/638?src=182487431). (Use 157.182.194.132 as the destination IP)
-2. Once granted, verify you have access to the gateway. In macOS/WSL, type `ssh <your school username i.e. atb00010>@ssh.wvu.edu`
-3. If you haven't already, have Dr. Devine or another team member create an account on the PICARD machine for you.
-4. Once your new account is created, from the existing Gateway SSH session, type `ssh <username>@picard.csee.wvu.edu`
-5. If you get logged in, you're all set up!
+PICARD2 is running on the project server and available to authorized team members. The [Getting Started page](pages/setup.html) contains the maintained SSH configuration and setup instructions.
 
-## Further Setup
-> **STOP: Leave the PICARD machine before continuing.** Do not run any command in this section on the PICARD machine or the WVU gateway. Complete **every step below in a macOS or WSL terminal on your own computer**. Open a new local terminal, or type `exit` until you have returned to your own computer.
+## Design-team browser access
 
-From your own computer, you can configure SSH to use an identity for PICARD, automatically jump through the WVU gateway, and forward the ports needed to use the web application.
-1. **On your own computer—not PICARD or the gateway—**navigate to `~/.ssh/`. Create or open the `config` file with Nano by running `nano config`. In Nano, press `Ctrl+O`, then `Enter` to save; press `Ctrl+X` to exit.
-2. Still in Nano on your own computer, add the following lines to your `config` file.
-```config
-Host gateway
-	HostName ssh.wvu.edu
-	Port 22
-	User <your school username>
-	IdentityFile ~/.ssh/id_rsa
+Use a terminal on macOS, native Linux, or Windows Subsystem for Linux (WSL). Your WVU gateway access is individual; the design team intentionally shares the PICARD account `cadet` for tunneling and browser experiments. Ask the team for its approved access method; an individual PICARD server account is unnecessary.
 
-Host picard
-	HostName picard.csee.wvu.edu
-	User <your PICARD username>
-	Port 22
-	IdentityFile ~/.ssh/id_rsa
-	ProxyJump gateway
+1. Request WVU SSH gateway access through [the existing service desk form](https://wvu.atlassian.net/servicedesk/customer/portal/5/create/638?src=182487431), using `157.182.194.132` as the destination IP.
+2. After approval, run **on your own computer**:
 
-Host picard-tunnel
-	HostName picard.csee.wvu.edu
-	User <your PICARD username>
-	Port 22
-	IdentityFile ~/.ssh/id_rsa
-	ProxyJump gateway
-	SessionType none
-	ExitOnForwardFailure yes
-	LocalForward 3000 127.0.0.1:3000
-	LocalForward 5000 127.0.0.1:5000
-```
-3. Back in the terminal on your own computer, if you type `ls` in `~/.ssh/` and do **not** see an `id_rsa` file, run `ssh-keygen -t rsa` on your own computer.
-4. From your own computer, run `ssh-copy-id picard` and enter your password(s) as prompted. You may be prompted for the same password several times.
-5. From your own computer, type `ssh picard` and enter your Gateway password once to connect to the PICARD machine.
-6. When PICARD2 is available, open a dedicated terminal on your own computer, run `ssh picard-tunnel`, and leave it running. The command opens a forwarding-only connection, so it will not display a remote shell prompt. Visit [http://localhost:3000](http://localhost:3000) to use the application, and press `Ctrl+C` when you are ready to close the tunnel.
+   ```bash
+   ssh <your-school-username>@ssh.wvu.edu
+   ```
 
-PICARD2 currently serves the frontend on port 3000 and its backend API on port 5000. Your browser needs both forwarded ports for the current application to work. We are working to simplify this so a future version will require only one application port.
+3. Run **on the WVU gateway**:
+
+   ```bash
+   ssh cadet@picard.csee.wvu.edu
+   ```
+
+4. Return to your own computer and follow [SSH shortcuts and tunneling](pages/setup.html#shortcut). Create `~/.ssh` with `mkdir -p ~/.ssh` before entering it. Keep `User cadet` in both PICARD host blocks.
+5. Run `ssh picard-tunnel` **locally**, keep it open, and visit [http://localhost:3000](http://localhost:3000). Sign in with your own GitHub account in `ThePICARDProject`. Press `Ctrl+C` to close the tunnel when finished.
+
+Keep both port 3000 and port 5000 forwards until a maintainer verifies the deployed frontend build. The current `args-conf` code already supports API proxying through port 3000 when `VITE_API_BASE_URL` is unset or empty. The frontend environment example sets `http://localhost:5000`, which requires direct browser access to port 5000 if used in the build. See [which ports are needed](pages/setup.html#ports).
+
+## Separate development and maintenance paths
+
+- [Local development](pages/setup.html#local-dev): clone `picard_new_generation`, select `args-conf`, enter `PICARD2`, configure `backend/.env` and a separate Compose resource file, and start your own stack.
+- [Server maintainers](pages/setup.html#maintainers): select `.env.prod` explicitly and recreate containers to apply changed resource settings. These commands run on the PICARD server using maintainer access.

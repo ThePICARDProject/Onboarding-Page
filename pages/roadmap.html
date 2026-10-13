@@ -56,7 +56,7 @@
           <tbody>
             <tr><td>Run computationally expensive algorithms on distributed resources.</td><td>Prove a reliable, observable Spark execution path for one representative research algorithm.</td></tr>
             <tr><td>Measure both classification quality and execution performance.</td><td>Model scientific metrics, timing, logs, and artifacts as first-class experiment results.</td></tr>
-            <tr><td>Conduct controlled trials across algorithm and system parameters.</td><td>Replace raw arguments with typed configuration and implement a complete grid-sweep workflow.</td></tr>
+            <tr><td>Conduct controlled trials across algorithm and system parameters.</td><td>Extend the available manifest-based typed configuration and implement a complete grid-sweep workflow.</td></tr>
             <tr><td>Use empirical evidence to improve CoDRIFt and other methods.</td><td>Keep configurations and results reproducible and make trial comparison part of the portal.</td></tr>
             <tr><td>Extend the workflow to new data, domains, and eventually streams.</td><td>Establish a stable experiment contract that later algorithms and execution modes can reuse.</td></tr>
           </tbody>
@@ -76,7 +76,7 @@
       <section id="sequence">
         <h2>Near-term progression</h2>
         <div class="phase"><h3>1 · Establish the representative research contract</h3><p>A thesis-relevant algorithm and representative dataset establish the first complete PICARD2 path, including inputs, typed parameters, expected outputs, scientific metrics, and the target environment.</p><p class="exit"><strong>Milestone:</strong> one concrete, versioned example defines a valid experiment and result.</p></div>
-        <div class="phase"><h3>2 · Repair and prove the single experiment</h3><p>Make startup reproducible and repair routing, invocation, parameter forwarding, storage, lifecycle, logging, error handling, and rerun behavior on that path.</p><p class="exit"><strong>Milestone:</strong> the representative experiment succeeds or fails predictably from a clean environment.</p></div>
+        <div class="phase"><h3>2 · Harden and prove the single experiment</h3><p>Build on the demo-verified routing, invocation, parameter forwarding, result import, and rerun fixes. Make startup reproducible and validate lifecycle, logging, and error handling across repeated runs.</p><p class="exit"><strong>Milestone:</strong> the representative experiment succeeds or fails predictably from a clean environment.</p></div>
         <div class="phase"><h3>3 · Present scientific results</h3><p>Persist the resolved configuration and result schema, then make metrics, summary, timing, logs, errors, and artifacts understandable in the portal.</p><p class="exit"><strong>Milestone:</strong> a researcher can interpret the experiment without direct database, worker, or filesystem access.</p></div>
         <div class="phase"><h3>4 · Implement and harden parameter sweeps</h3><p>Add typed ranges, exact trial preview, atomic batch creation, capacity-aware scheduling, aggregate progress, failure isolation, stop behavior, and comparison of completed trials.</p><p class="exit"><strong>Milestone:</strong> the full study can be configured, run, revisited, and interpreted through PICARD2 with automated end-to-end evidence.</p></div>
       </section>

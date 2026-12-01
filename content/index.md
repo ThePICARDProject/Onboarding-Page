@@ -13,6 +13,8 @@ It grew out of Dr. Thomas Devine's research on finding rare pulsar signals in hu
 **Dataset + algorithm → Run on the cluster → Watch it → Download results**
 
 !!! abstract "This page gets you in"
+    *On Windows? Do [step 0](#wsl) first.*
+
     1. Request WVU gateway access *(start this first; WVU has to approve it)*
     2. Get the team login
     3. Add the SSH shortcuts
@@ -24,6 +26,24 @@ It grew out of Dr. Thomas Devine's research on finding rare pulsar signals in hu
 **You need:** a terminal (Terminal on macOS, any Linux terminal, or [WSL](https://learn.microsoft.com/windows/wsl/install) on Windows) and a GitHub account.
 
 ---
+
+## 0. On Windows? Set up WSL first {#wsl}
+
+Every command on this page is written for Linux. On Windows, run them inside **WSL** (Windows Subsystem for Linux), not in PowerShell or Command Prompt. macOS and Linux users can skip to step 1.
+
+1. Open **PowerShell as Administrator** (right-click the Start button → **Terminal (Admin)**).
+2. Install WSL with Ubuntu:
+
+    ```powershell
+    wsl --install
+    ```
+
+3. Restart your computer when it asks.
+4. Open **Ubuntu** from the Start menu. The first time, it asks you to pick a Linux username and password. These are only for WSL; they aren't your WVU or `cadet` login.
+
+From here on, type every command into the **Ubuntu** window. To paste into it, right-click or press ++ctrl+shift+v++.
+
+<span class="check">✅ You have an Ubuntu window with a prompt like `you@PC:~$`.</span>
 
 ## 1. Request WVU gateway access {#gateway}
 

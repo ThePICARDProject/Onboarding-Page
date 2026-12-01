@@ -1,0 +1,114 @@
+/* PICARD site styles: WVU colors plus a few readability tweaks.
+   Keep this file small; most styling comes from the theme. */
+
+:root {
+  --picard-blue: #002855;  /* WVU Blue */
+  --picard-gold: #eaaa00;  /* WVU Old Gold */
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--picard-blue);
+  --md-primary-fg-color--light: #1a4a7f;
+  --md-primary-fg-color--dark: #001a38;
+  --md-accent-fg-color: #b07f00;
+  --md-typeset-a-color: #1f5aa6;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #0d2a4d;
+  --md-accent-fg-color: var(--picard-gold);
+  --md-typeset-a-color: #8ab8ff;
+}
+
+/* Easier reading: slightly larger text, more line spacing, shorter lines. */
+.md-typeset {
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+.md-typeset p,
+.md-typeset li,
+.md-typeset .admonition,
+.md-typeset details {
+  max-width: 46rem;
+}
+.md-typeset h2 {
+  margin-top: 2.2em;
+  font-weight: 600;
+}
+.md-typeset table:not([class]) {
+  font-size: 0.8rem;
+}
+
+/* TL;DR box at the top of every page (uses the "abstract" admonition type). */
+.md-typeset .admonition.abstract,
+.md-typeset details.abstract {
+  border-color: var(--picard-gold);
+  background-color: rgba(234, 170, 0, 0.07);
+}
+.md-typeset .abstract > .admonition-title,
+.md-typeset .abstract > summary {
+  background-color: transparent;
+}
+.md-typeset .abstract > .admonition-title::before,
+.md-typeset .abstract > summary::before {
+  background-color: #b07f00;
+}
+
+/* "You should see" checks after each step. */
+.md-typeset .check {
+  display: block;
+  max-width: 46rem;
+  padding: 0.45em 0.8em;
+  border-left: 0.2rem solid #2e9d5b;
+  background: rgba(46, 157, 91, 0.08);
+  border-radius: 0.2rem;
+}
+
+/* Small "Last verified" stamp at the bottom of each docs page. */
+.md-typeset .verified {
+  margin-top: 3em;
+  font-size: 0.72rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Label for pages that describe the planned design, not the running system. */
+.md-typeset .badge-target {
+  display: inline-block;
+  padding: 0.1em 0.6em;
+  border-radius: 1em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(124, 77, 255, 0.14);
+  color: var(--md-default-fg-color);
+}
+
+/* SSH config generator on the Quick Start page. */
+.md-typeset .sshgen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  align-items: center;
+  max-width: 46rem;
+  margin: 1em 0 0.4em;
+}
+.md-typeset .sshgen label {
+  font-weight: 600;
+}
+.md-typeset .sshgen input {
+  flex: 1 1 12rem;
+  padding: 0.45em 0.7em;
+  font: inherit;
+  font-family: var(--md-code-font-family);
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 2px solid var(--picard-gold);
+  border-radius: 0.3rem;
+}
+.md-typeset .sshgen input:focus {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 1px;
+}
+.md-typeset .sshgen-status {
+  font-size: 0.75rem;
+  color: var(--md-default-fg-color--light);
+}

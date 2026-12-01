@@ -1,0 +1,124 @@
+# PICARD onboarding site. Build with `zensical build`, preview with `zensical serve`.
+# Writing rules for every page live in content/docs/contributing.md.
+
+[project]
+site_name = "PICARD"
+site_description = "Quick Start and documentation for the PICARD distributed experiment platform at West Virginia University."
+site_url = "https://thepicardproject.github.io/Onboarding-Page/"
+docs_dir = "content"
+site_dir = "site"
+repo_url = "https://github.com/ThePICARDProject/Onboarding-Page"
+repo_name = "Onboarding-Page"
+edit_uri = "edit/main/content/"
+copyright = "PICARD Project · West Virginia University"
+# The PICARD1 archive is served as-is; its README is for GitHub readers only.
+exclude_docs = """
+archive/**/README.md
+"""
+
+nav = [
+  { "Quick Start" = "index.md" },
+  { "Documentation" = [
+    "docs/index.md",
+    { "1 · About" = [
+      "docs/about/index.md",
+      "docs/about/history.md",
+      "docs/about/research.md",
+      "docs/about/glossary.md",
+    ] },
+    { "2 · Using PICARD" = [
+      "docs/using/index.md",
+      "docs/using/inputs.md",
+      "docs/using/experiments.md",
+      "docs/using/experiment-model.md",
+    ] },
+    { "3 · Architecture" = [
+      "docs/architecture/index.md",
+      "docs/architecture/run-lifecycle.md",
+      "docs/architecture/data-model.md",
+      "docs/architecture/repository.md",
+    ] },
+    { "4 · Development" = [
+      "docs/development/index.md",
+      "docs/development/workflow.md",
+      "docs/development/adding-an-algorithm.md",
+    ] },
+    { "5 · Operations" = [
+      "docs/operations/index.md",
+      "docs/operations/access.md",
+      "docs/operations/server.md",
+      "docs/operations/resources.md",
+      "docs/operations/ports.md",
+    ] },
+    { "6 · Troubleshooting" = "docs/troubleshooting.md" },
+    { "7 · Changelog & Roadmap" = [
+      "docs/changelog.md",
+      "docs/roadmap.md",
+    ] },
+    { "Archive: PICARD1" = "docs/archive.md" },
+    { "Editing these docs" = "docs/contributing.md" },
+  ] },
+]
+
+extra_css = ["assets/picard.css"]
+extra_javascript = ["assets/picard.js"]
+
+[project.theme]
+language = "en"
+features = [
+  "content.action.edit",
+  "content.code.copy",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/ThePICARDProject"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true

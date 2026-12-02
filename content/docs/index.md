@@ -5,7 +5,7 @@ title: Documentation
 # PICARD Documentation
 
 !!! abstract "TL;DR"
-    The detailed reference for PICARD. Just want to log in and run something? Use the [Quick Start](../index.md) instead.
+    The detailed reference for PICARD. Just want to log in and run something? Use the [Quick Start](../quick-start/index.md) instead.
 
 ## How every page works
 

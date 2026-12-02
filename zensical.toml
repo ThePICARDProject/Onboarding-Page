@@ -3,7 +3,7 @@
 
 [project]
 site_name = "PICARD"
-site_description = "Quick Start and documentation for the PICARD distributed experiment platform at West Virginia University."
+site_description = "PICARD, a research platform at West Virginia University for running large, repeatable data-analysis experiments."
 site_url = "https://thepicardproject.github.io/Onboarding-Page/"
 docs_dir = "content"
 site_dir = "site"
@@ -17,7 +17,8 @@ archive/**/README.md
 """
 
 nav = [
-  { "Quick Start" = "index.md" },
+  { "What is PICARD?" = "index.md" },
+  { "Quick Start" = "quick-start/index.md" },
   { "Documentation" = [
     "docs/index.md",
     { "1 · About" = [

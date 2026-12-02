@@ -39,3 +39,14 @@
     setup();
   }
 })();
+
+// The Quick Start used to be the home page. Send old links such as
+// /#ssh-config (QR codes, bookmarks) to the same section at /quick-start/.
+(function () {
+  var OLD = ["wsl", "gateway", "password", "ssh-config", "tunnel", "open", "first-run", "stuck"];
+  var hash = location.hash.slice(1);
+  if (OLD.indexOf(hash) === -1) return;
+  // Only on the landing page (scripts load at the end of <body>).
+  if (!document.querySelector(".landing-hero")) return;
+  location.replace(location.pathname.replace(/index\.html$/, "") + "quick-start/#" + hash);
+})();

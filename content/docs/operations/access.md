@@ -62,7 +62,7 @@ Settings in `backend/.env`:
 
 ## See also
 
-- [Quick Start](../../index.md)
+- [Quick Start](../../quick-start/index.md)
 - [Troubleshooting → Access](../troubleshooting.md#access)
 
 <p class="verified">Last verified 2026-11-30 against <code>args-conf</code> @ <code>7e2a534</code> (<code>authentication/views.py</code>, <code>settings.py</code>).</p>

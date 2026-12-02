@@ -39,7 +39,7 @@ Anyone with a working tunnel can do this:
 1. Open <http://localhost:3000> and sign in.
 2. Open the browser's developer tools → **Network** tab, then reload.
 3. Look at requests such as `experiments/` or `auth/session/`:
-    - All go to `localhost:3000` → **3000 only**. Remove the `LocalForward 5000` line from the [Quick Start](../../index.md) config.
+    - All go to `localhost:3000` → **3000 only**. Remove the `LocalForward 5000` line from the [Quick Start](../../quick-start/index.md) config.
     - Some go to `localhost:5000` → **keep both** for now; a maintainer can rebuild the frontend without `frontend/.env` to fix it.
 
 Then tick the box on the [Operations checklist](index.md#unverified-facts-checklist).

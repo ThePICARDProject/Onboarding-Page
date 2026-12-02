@@ -57,7 +57,7 @@ Backend tests live in `experiments/tests.py`, `experiments/test_commands.py`, `s
 
 Update this site when you change:
 
-- how someone signs in or connects → [Quick Start](../../index.md)
+- how someone signs in or connects → [Quick Start](../../quick-start/index.md)
 - commands, env variables, ports → [Development](index.md) / [Operations](../operations/index.md)
 - what users can do → [Using PICARD](../using/index.md)
 - anything worth announcing → [Changelog](../changelog.md)

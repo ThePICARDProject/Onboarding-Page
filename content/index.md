@@ -1,161 +1,122 @@
 ---
-title: Quick Start
+title: What is PICARD?
+description: A plain-English introduction to PICARD, a research platform at West Virginia University for running large, repeatable data-analysis experiments.
 hide:
   - navigation
+  - toc
 ---
 
-# PICARD Quick Start
+<div class="landing-hero" markdown>
 
-**PICARD** is a website for running machine-learning experiments on a computing cluster at WVU. You give it a dataset and an algorithm, press run, and get results back. You don't have to set up the cluster yourself.
+<p class="landing-eyebrow">A research platform at West Virginia University</p>
 
-It grew out of Dr. Thomas Devine's research on finding rare pulsar signals in huge radio-telescope datasets.
+# What is PICARD?
 
-**Dataset + algorithm → Run on the cluster → Watch it → Download results**
+<p class="landing-lede">PICARD is a website that lets researchers run large data-analysis experiments on a shared group of computers, then keeps a complete record of exactly what was run and what came out.</p>
 
-!!! abstract "This page gets you in"
-    *On Windows? Do [step 0](#wsl) first.*
-
-    1. Request WVU gateway access *(start this first; WVU has to approve it)*
-    2. Get the team login
-    3. Add the SSH shortcuts
-    4. Open the tunnel
-    5. Open PICARD in your browser
-
-    About 15 minutes of work. Want background, history or internals? See the [Documentation](docs/index.md).
-
-**You need:** a terminal (Terminal on macOS, any Linux terminal, or [WSL](https://learn.microsoft.com/windows/wsl/install) on Windows) and a GitHub account.
-
----
-
-## 0. On Windows? Set up WSL first {#wsl}
-
-Every command on this page is written for Linux. On Windows, run them inside **WSL** (Windows Subsystem for Linux), not in PowerShell or Command Prompt. macOS and Linux users can skip to step 1.
-
-1. Open **PowerShell as Administrator** (right-click the Start button → **Terminal (Admin)**).
-2. Install WSL with Ubuntu:
-
-    ```powershell
-    wsl --install
-    ```
-
-3. Restart your computer when it asks.
-4. Open **Ubuntu** from the Start menu. The first time, it asks you to pick a Linux username and password. These are only for WSL; they aren't your WVU or `cadet` login.
-
-From here on, type every command into the **Ubuntu** window. To paste into it, right-click or press ++ctrl+shift+v++.
-
-<span class="check">✅ You have an Ubuntu window with a prompt like `you@PC:~$`.</span>
-
-## 1. Request WVU gateway access {#gateway}
-
-PICARD sits behind WVU's SSH gateway, so you need gateway access first.
-
-1. Fill out the [WVU SSH Gateway access form](https://wvu.atlassian.net/servicedesk/customer/portal/5/create/638?src=182487431).
-2. For **destination IP**, enter `157.182.194.132`.
-
-<span class="check">✅ WVU emails you that access is granted. Do steps 2 and 3 while you wait.</span>
-
-## 2. Get the team login {#password}
-
-Everyone on the design team shares one PICARD account named **`cadet`**. Ask Dr. Devine or a current team member for:
-
-- the **`cadet` password**
-- an **invite to the [ThePICARDProject](https://github.com/ThePICARDProject) GitHub org**. Accept the invite email, because PICARD only lets org members sign in.
-
-<span class="check">✅ You have the password, and the org appears on your GitHub profile.</span>
-
-## 3. Add the SSH shortcuts {#ssh-config}
-
-This saves the connection details once, so later you only type short commands.
-
-<div class="sshgen">
-  <label for="wvu-username">Your WVU username:</label>
-  <input id="wvu-username" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. abc00001">
+<div class="landing-actions" markdown>
+[Team Quick Start →](quick-start/index.md){ .md-button .md-button--primary .landing-cta }
+[Documentation](docs/index.md){ .md-button }
 </div>
-<p id="wvu-username-status" class="sshgen-status"></p>
 
-<div id="ssh-config" markdown>
-
-```text
-Host gateway
-    HostName ssh.wvu.edu
-    User YOUR-WVU-USERNAME
-
-Host picard
-    HostName picard.csee.wvu.edu
-    User cadet
-    ProxyJump gateway
-
-Host picard-tunnel
-    HostName picard.csee.wvu.edu
-    User cadet
-    ProxyJump gateway
-    SessionType none
-    ExitOnForwardFailure yes
-    LocalForward 3000 127.0.0.1:3000
-    LocalForward 5000 127.0.0.1:5000
-```
+<p class="landing-note">The Quick Start and Documentation are for members of the <a href="https://github.com/ThePICARDProject">ThePICARDProject</a> GitHub organization. You'll be asked to sign in with GitHub.</p>
 
 </div>
 
-1. Copy the box above with its copy button (top-right corner).
-2. Open your SSH config file:
+## The short version {#short-version}
 
-    ```bash
-    mkdir -p ~/.ssh && nano ~/.ssh/config
-    ```
+A lot of research now involves asking a computer to find patterns in data. One common way to do this is **machine learning**: you show the computer many examples that are already sorted (say, "real signal" vs. "noise"), and it learns rules it can use to sort new cases.
 
-3. Paste at the end of the file. Save with ++ctrl+o++, ++enter++, then exit with ++ctrl+x++.
-4. Test it once (after WVU approves step 1):
+Doing this carefully is harder than it sounds. The data is often too big for one computer. Researchers usually need to run the same analysis hundreds or thousands of times with small changes. They also have to record exactly what they did each time, or the results can't be compared or checked later.
 
-    ```bash
-    ssh picard
-    ```
+PICARD takes care of all three. Researchers use it through an ordinary web browser, with no need to set up or manage any computers themselves.
 
-    Type your **WVU password** first, then the **`cadet` password**.
+## How it works {#how-it-works}
 
-<span class="check">✅ You get a command prompt on the PICARD server. Type `exit` to leave.</span>
+<div class="landing-steps" markdown>
 
-## 4. Open the tunnel {#tunnel}
+<div class="landing-step" markdown>
+<span class="landing-step-num">1</span>
+**Bring your data**
 
-The tunnel makes PICARD show up in your own browser. Run this, and enter the same two passwords:
+Upload a dataset, such as a spreadsheet-style file of measurements.
+</div>
 
-```bash
-ssh picard-tunnel
-```
+<div class="landing-step" markdown>
+<span class="landing-step-num">2</span>
+**Choose a method**
 
-<span class="check">✅ After the passwords, **nothing else appears**. That means it's working. Leave this window open while you use PICARD, then press ++ctrl+c++ when you're done.</span>
+Pick an analysis program (an *algorithm*) and adjust its settings.
+</div>
 
-## 5. Open PICARD {#open}
+<div class="landing-step" markdown>
+<span class="landing-step-num">3</span>
+**PICARD runs it**
 
-1. Go to **<http://localhost:3000>**
-2. Click **GitHub Sign In** and approve.
+The job waits its turn, then runs on a *cluster*: many computers sharing the work.
+</div>
 
-<span class="check">✅ You see the **PICARD command deck**. You're in. 🎉</span>
+<div class="landing-step" markdown>
+<span class="landing-step-num">4</span>
+**Get results and a record**
 
----
+Watch progress live, download the results, and keep a record of the data, method, and settings used.
+</div>
 
-## Run your first experiment {#first-run}
+</div>
 
-1. Click **Open Submission Bay**.
-2. **Get a dataset and an algorithm.** Check the **Dataset Library** and **Algorithm Library** at the bottom for ones the team has shared. If you need your own, upload a `.csv` file under **Upload dataset** and a `.py` or `.jar` file under **Upload script or JAR**.
-3. Under **Experiment Construction**, pick the algorithm and dataset. If a settings form appears, the defaults are already filled in. Click **Apply**, then **Create Experiment**.
-4. Open the **Runs Console** (**Inspect Active Runs** on the home screen). Select your experiment and click **Run / Re-run**.
-5. Watch **Live Output**. When the status says **Success**, click **Download Result**.
+## Where it came from: needles in a cosmic haystack {#origin}
 
-Status goes **Pending → Queued → Running → Success** (or **Failed**; the output log says why).
+PICARD grew out of astronomy. **Pulsars** are the spinning remains of collapsed stars, and they send out regular pulses of radio waves. Radio telescopes such as the Green Bank Telescope in West Virginia record enormous amounts of data, and the real pulsar signals are buried among huge numbers of false alarms caused by noise and interference.
 
-More detail: [Running experiments](docs/using/experiments.md).
+In one dataset, only about **1 in every 2,000** examples was a real pulsar. That makes careful measurement essential: a method that simply answered "not a pulsar" every time would be 99.95% accurate and still find nothing.
 
----
+Dr. Thomas Devine's 2020 WVU dissertation, *[Searching for Needles in the Cosmic Haystack](assets/docs/devine-dissertation.pdf){ target=_blank }*, developed methods that split this search across many computers and learn from only a small number of expert-checked examples. To reach his conclusions, he ran **34,981 controlled experiments**, each one varying the method, the data, or the settings. Setting up and tracking that many runs by hand was slow, specialized work. PICARD exists so the next researcher doesn't have to repeat it.
 
-## Stuck? {#stuck}
+## Why it matters for research {#why-it-matters}
 
-| What you see | Try this |
-|---|---|
-| `Permission denied` at the gateway | WVU hasn't approved step 1 yet, or the username or password is wrong. |
-| `Bad configuration option: sessiontype` | Your SSH is older. Use `ssh -N picard-tunnel` instead. |
-| `Address already in use` | Another tunnel or a local copy of PICARD is using port 3000. Close it and retry. |
-| `localhost:3000` won't load | The tunnel window was closed. Run step 4 again. |
-| GitHub sign-in works, but PICARD won't let you in | You're not in the GitHub org yet. Accept the invite from step 2. |
+- **Repeatable.** Every result is tied to the exact data, method, and settings that produced it, so it can be checked or rerun later.
+- **Comparable.** Experiments run under the same conditions, so differences in the results reflect the method, not the setup.
+- **Accessible.** Researchers get the power of a computer cluster without having to build, maintain, or learn to operate one.
+- **Not just astronomy.** Nothing in PICARD is specific to pulsars. Any field with large datasets and a need to compare analysis methods could use it.
 
-Still stuck? Check [Troubleshooting](docs/troubleshooting.md), then ask Dr. Devine or a current team member. Send them a screenshot of the error.
+PICARD records what ran. It can't make a flawed study sound, but it makes the work much easier to inspect.
+
+## Who builds it {#who}
+
+PICARD is a long-running project in WVU's Lane Department of Computer Science and Electrical Engineering. Each year, student teams in the senior design (capstone) course build and improve it, then hand it to the next team. Dr. Thomas Devine guides the project.
+
+## Where it stands today {#status}
+
+PICARD is under active development.
+
+- **Working now:** uploading data and methods, running single experiments, watching them live, and downloading results.
+- **In progress:** automatically trying many combinations of settings in one go (a *parameter sweep*), and more structured results for side-by-side comparison.
+- **Who can use it:** currently the project team, through WVU's secure network.
+
+## A few terms in plain English {#terms}
+
+Algorithm
+:   A step-by-step method a computer follows, here usually a method for analyzing data.
+
+Machine learning
+:   Methods that learn rules from examples instead of being given the rules directly.
+
+Cluster
+:   A group of computers that work together on one job, so large jobs finish faster.
+
+Experiment (or run)
+:   One use of an algorithm on a dataset with specific settings.
+
+Parameter sweep
+:   Running the same experiment many times, changing one or more settings each time, to see which works best.
+
+Provenance
+:   The full record of where a result came from: which data, which method, which settings, and when.
+
+## Want to know more? {#more}
+
+- **Researchers and collaborators:** contact Dr. Thomas Devine at West Virginia University.
+- **Read the research:** [Devine's dissertation (PDF)](assets/docs/devine-dissertation.pdf){ target=_blank }.
+- **See the code:** [ThePICARDProject on GitHub](https://github.com/ThePICARDProject).
+- **On the team?** Start with the [Quick Start](quick-start/index.md).

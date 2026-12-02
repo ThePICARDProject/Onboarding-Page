@@ -112,3 +112,117 @@
   font-size: 0.75rem;
   color: var(--md-default-fg-color--light);
 }
+
+/* ---------- Public landing page ("What is PICARD?") ---------- */
+
+/* Quick Start tab in the top bar: highlighted so team members find it fast. */
+.md-tabs__link[href$="quick-start/"] {
+  padding: 0.15em 0.7em;
+  border-radius: 1em;
+  background: var(--picard-gold);
+  color: var(--picard-blue);
+  font-weight: 700;
+  opacity: 1;
+}
+.md-tabs__link[href$="quick-start/"]:hover,
+.md-tabs__link[href$="quick-start/"]:focus {
+  background: #ffc933;
+  color: var(--picard-blue);
+}
+
+.md-typeset .landing-hero {
+  margin: 0.5em 0 2.5em;
+  padding: 2em 1.6em 1.6em;
+  border-radius: 0.6rem;
+  border-top: 0.3rem solid var(--picard-gold);
+  background: rgba(0, 40, 85, 0.05);
+}
+[data-md-color-scheme="slate"] .md-typeset .landing-hero {
+  background: rgba(138, 184, 255, 0.06);
+}
+.md-typeset .landing-hero h1 {
+  margin: 0 0 0.4em;
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+}
+.md-typeset .landing-eyebrow {
+  margin: 0 0 0.4em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .landing-lede {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.md-typeset .landing-actions p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7em;
+  margin: 1.4em 0 0.8em;
+}
+.md-typeset .landing-actions .md-button {
+  margin: 0;
+}
+.md-typeset .md-button.landing-cta {
+  background: var(--picard-gold);
+  border-color: var(--picard-gold);
+  color: var(--picard-blue);
+  font-weight: 700;
+}
+.md-typeset .md-button.landing-cta:hover,
+.md-typeset .md-button.landing-cta:focus {
+  background: #ffc933;
+  border-color: #ffc933;
+  color: var(--picard-blue);
+}
+.md-typeset .landing-note {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Four-step "How it works" cards. */
+.md-typeset .landing-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.8rem;
+  margin: 1em 0;
+}
+.md-typeset .landing-step {
+  padding: 0.9em 1em;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+}
+.md-typeset .landing-step p {
+  margin: 0.3em 0;
+}
+.md-typeset .landing-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6em;
+  height: 1.6em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: var(--picard-blue);
+  color: #fff;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+[data-md-color-scheme="slate"] .md-typeset .landing-step-num {
+  background: var(--picard-gold);
+  color: var(--picard-blue);
+}
+
+/* Plain-English glossary on the landing page. */
+.md-typeset dl dt {
+  font-weight: 700;
+}
+
+/* No "edit this page" pencil over the landing hero. */
+.md-content__inner:has(.landing-hero) > .md-content__button {
+  display: none;
+}

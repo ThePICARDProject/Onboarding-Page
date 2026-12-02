@@ -27,7 +27,8 @@ Open <http://localhost:8000>; it reloads as you save.
 
 ```text
 zensical.toml          site settings + the navigation menu
-content/index.md       Quick Start (the home page)
+content/index.md       Public landing page ("What is PICARD?")
+content/quick-start/   Quick Start (team members only)
 content/docs/…         Documentation pages
 content/assets/        CSS, JS, the dissertation PDF
 content/pages/         redirects from the old portal's URLs

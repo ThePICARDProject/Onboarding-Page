@@ -12,7 +12,7 @@ title: Troubleshooting
 | What you see | Likely cause | Fix |
 |---|---|---|
 | `Permission denied` at `ssh.wvu.edu` | Gateway access not approved yet, or wrong WVU username/password | Wait for WVU's email; check the username in `~/.ssh/config`. |
-| `Could not resolve hostname picard` | The SSH config wasn't saved, or is in the wrong file | It must be `~/.ssh/config` exactly; re-do [Quick Start step 3](../index.md#ssh-config). |
+| `Could not resolve hostname picard` | The SSH config wasn't saved, or is in the wrong file | It must be `~/.ssh/config` exactly; re-do [Quick Start step 3](../quick-start/index.md#ssh-config). |
 | `Bad owner or permissions on ~/.ssh/config` | File permissions too open | `chmod 600 ~/.ssh/config` |
 | `Bad configuration option: sessiontype` | OpenSSH older than 8.7 | Use `ssh -N picard-tunnel`, or update SSH. |
 | Asked for a password, but `cadet`'s doesn't work | You're typing it at the gateway prompt | The **first** prompt is your WVU password, the **second** is `cadet`'s. |
